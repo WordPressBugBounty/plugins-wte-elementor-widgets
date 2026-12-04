@@ -38,6 +38,8 @@ if ( class_exists( '\WPTravelEngine\Core\Models\Post\Trip' ) ) {
 // Pricing Section layout Options.
 $form_layout           = isset( $settings['pricing_section_layout'] ) ? $settings['pricing_section_layout'] : 'layout-1';
 $class_based_on_layout = isset( $settings['pricing_section_layout'] ) ? ' wpte-form-' . $settings['pricing_section_layout'] . '' : ' wpte-form-layout-1';
+// Compact Layout (read before $settings is overwritten by the Elementor settings below).
+$enable_compact_layout = isset( $settings['enable_compact_layout'] ) && 'yes' === $settings['enable_compact_layout'];
 if ( isset( $package ) && isset( $package->{'package-categories'} ) ) {
 	$package_categories       = (object) $package->{'package-categories'};
 	$primary_pricing_category = get_option( 'primary_pricing_category', 0 );
@@ -82,7 +84,8 @@ $trip_booking_data = array(
 	<div class="widget wpte-booking-area-wrapper wpte-bf-outer <?php echo esc_attr( $wrapper_classes ); ?>">
 		<!-- Prices List -->
 		<?php do_action( 'wte_before_price_info' ); ?>
-		<div class="wpte-booking-area<?php echo esc_attr( $class_based_on_layout ); ?>">
+		<div class="wpte-booking-area<?php echo esc_attr( $class_based_on_layout . ( $enable_compact_layout ? ' wpte-compact-layout' : '' ) ); ?>">
+			<?php if ( 'layout-3' === $form_layout || ! $enable_compact_layout ) : ?>
 			<button data-text="<?php echo $form_layout == 'layout-3' ? esc_attr( $currency_symbol ) : ''; ?>" type="button" id="wpte_price-toggle-btn-mb" class="wpte_price-toggle-btn-mb" data-active-text="<?php 'layout-1' === $form_layout ? esc_attr_e( 'Hide Prices', 'wptravelengine-elementor-widgets' ) : ''; ?>">
 				<?php if ( 'layout-1' === $form_layout ) : ?>
 					<span class="current-text">
@@ -90,6 +93,7 @@ $trip_booking_data = array(
 					</span>
 				<?php endif; ?>
 			</button>
+			<?php endif; ?>
 			<?php if ( 'layout-3' === $form_layout ) : ?>
 				<div class="wrap">
 				<button type="button" id="wpte_price-toggle-btn-mb-<?php echo esc_attr( $form_layout ); ?>" class="wpte_price-toggle-btn-mb-<?php echo esc_attr( $form_layout ); ?>"></button>

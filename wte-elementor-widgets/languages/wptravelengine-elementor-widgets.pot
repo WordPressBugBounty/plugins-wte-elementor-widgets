@@ -2,9 +2,9 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Travel Engine - Elementor Widgets 1.5.5\n"
+"Project-Id-Version: WP Travel Engine - Elementor Widgets 1.5.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-09 05:26:48+00:00\n"
+"POT-Creation-Date: 2026-12-04 05:30:34+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -2846,32 +2846,32 @@ msgstr ""
 msgid "Importing content - kindly stay on this page."
 msgstr ""
 
-#: includes/trip-widgets/booking/booking.php:61
+#: includes/trip-widgets/booking/booking.php:63
 #: includes/trip-widgets/booking/controls.php:198
 #: includes/trip-widgets/booking/demo.php:11
 msgid "Check Availability"
 msgstr ""
 
-#: includes/trip-widgets/booking/booking.php:62
+#: includes/trip-widgets/booking/booking.php:64
 #: includes/trip-widgets/booking/demo.php:12
 msgid "Need help with booking?"
 msgstr ""
 
-#: includes/trip-widgets/booking/booking.php:86
+#: includes/trip-widgets/booking/booking.php:89
 msgid "Hide Prices"
 msgstr ""
 
-#: includes/trip-widgets/booking/booking.php:89
+#: includes/trip-widgets/booking/booking.php:92
 #: includes/trip-widgets/booking/demo.php:27
 msgid "Show Prices"
 msgstr ""
 
-#: includes/trip-widgets/booking/booking.php:105
+#: includes/trip-widgets/booking/booking.php:109
 #: includes/trip-widgets/fixedstartingdate/controls-newfsd.php:250
 msgid "Group Discount Available"
 msgstr ""
 
-#: includes/trip-widgets/booking/booking.php:147
+#: includes/trip-widgets/booking/booking.php:151
 #: includes/trip-widgets/fixedstartingdate/controls-newfsd.php:266
 #. translators: %d is a placeholder with the sale percentage.
 msgid "Sold Out"

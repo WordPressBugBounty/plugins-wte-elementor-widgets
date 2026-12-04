@@ -173,7 +173,7 @@ final class Plugin {
 						$inner_elements = &$element['elements'];
 						if ( (bool) $inner_elements ) {
 							foreach ( $inner_elements as &$inner_element ) {
-								if ( isset( $inner_element['settings']['html_tag'] ) ) {
+								if ( isset( $inner_element['settings']['html_tag'] ) && $this->is_own_widget( $inner_element ) ) {
 									$inner_element['settings']['html_tag'] = wptravelengineeb_normalize_html_tag( $inner_element['settings']['html_tag'] );
 									$update_actions                        = true;
 								}
@@ -185,7 +185,7 @@ final class Plugin {
 				case 'render_widget':
 					$settings = &$args['data']['data']['settings'];
 
-					if ( is_array( $settings ) && isset( $settings['html_tag'] ) ) {
+					if ( is_array( $settings ) && isset( $settings['html_tag'] ) && $this->is_own_widget( $args['data']['data'] ) ) {
 						$settings['html_tag'] = wptravelengineeb_normalize_html_tag( $settings['html_tag'] );
 						$update_actions       = true;
 					}
@@ -200,6 +200,27 @@ final class Plugin {
 		if ( $update_actions ) {
 			$_POST['actions'] = $_REQUEST['actions'] = wp_slash( wp_json_encode( $my_actions ) );
 		}
+	}
+
+	/**
+	 * Whether an Elementor element is one of this plugin's widgets.
+	 *
+	 * Containers and other plugins' widgets also store `html_tag` (e.g. `section`),
+	 * so they must never pass through wptravelengineeb_normalize_html_tag().
+	 *
+	 * @since 1.5.6
+	 *
+	 * @param array $element Elementor element data (elType, widgetType, settings).
+	 * @return bool
+	 */
+	private function is_own_widget( $element ) {
+		if ( ! is_array( $element ) || 'widget' !== ( $element['elType'] ?? '' ) || empty( $element['widgetType'] ) ) {
+			return false;
+		}
+
+		$widget = \Elementor\Plugin::instance()->widgets_manager->get_widget_types( $element['widgetType'] );
+
+		return $widget && 0 === strpos( get_class( $widget ), 'WPTRAVELENGINEEB\\' );
 	}
 
 	/**
