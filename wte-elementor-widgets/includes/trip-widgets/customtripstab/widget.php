@@ -162,6 +162,7 @@ class CustomTripsTabWidget extends Widget {
 	 * Renders Widget.
 	 *
 	 * @since 1.3.9
+	 * @since 1.5.7 Render only registered custom tab keys and escape the wrapper id.
 	 */
 	protected function render() {
 		$settings         = $this->get_settings_for_display();
@@ -173,14 +174,18 @@ class CustomTripsTabWidget extends Widget {
 
 		// Assuming you have $custom_trip_tabs array with titles
 		$all_trip_tabs = $this->get_custom_trip_tabs();
-		$selected_tab  = isset( $all_trip_tabs[ $custom_trip_tabs ] ) ? $all_trip_tabs[ $custom_trip_tabs ] : '';
+		// Saved value comes from the editor request: render only registered tab keys.
+		if ( ! is_string( $custom_trip_tabs ) || ! isset( $all_trip_tabs[ $custom_trip_tabs ] ) ) {
+			return;
+		}
+		$selected_tab = $all_trip_tabs[ $custom_trip_tabs ];
 		// get the attributes from the widget.
 		$show_title = isset( $settings['show_title'] ) ? $settings['show_title'] : 'yes';
 		$html_tag   = wptravelengineeb_normalize_html_tag( $settings['html_tag'] ?? 'h3' );
 		$tab_title  = isset( $selected_tab['title'] ) ? $selected_tab['title'] : '';
 
 		?>
-		<div id="wte-<?php echo $custom_trip_tabs; ?>" class="wte-custom-tab-wrapper">
+		<div id="wte-<?php echo esc_attr( $custom_trip_tabs ); ?>" class="wte-custom-tab-wrapper">
 			<div class="wp-travel-engine-custom-tab-header">
 				<?php
 					printf( '<%1$s class="wpte-custom-tab-title">%2$s</%1$s>', esc_html( $html_tag ), esc_html( ( $show_title && $tab_title ) ? esc_html( $tab_title ) : '' ) );

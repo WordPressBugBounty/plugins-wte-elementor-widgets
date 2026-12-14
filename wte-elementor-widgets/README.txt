@@ -5,7 +5,7 @@ Tags: Tour booking, Tour operator, Travel, Travel agency, Travel booking
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.6
+Stable tag: 1.5.7
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -182,9 +182,12 @@ The plugin is optimized for speed and performance, so it will not slow down your
 
 == Changelog ==
 
+= 1.5.7 - 14th December, 2026 =
+* Security: Fixed a stored Cross-Site Scripting (XSS) vulnerability in the Custom Trips Tab widget.
+
 = 1.5.6 - 4th December, 2026 =
 * Fixed: Resolved an issue where the Compact Layout setting did not apply to the Booking widget on mobile devices.
-* Fixed: Resolved an issue where Elementor containers and other plugins' widgets had their HTML tag, such as <section>, changed to <h3> after a page was updated.
+* Fixed: Resolved an issue where Elementor containers and other plugins' widgets had their section HTML tag changed to an H3 heading after a page was updated.
 
 = 1.5.5 - 9th September, 2026 =
 * Fixed: Resolved an issue on mobile where users could not scroll to the bottom of the page when the sticky widget was enabled.
