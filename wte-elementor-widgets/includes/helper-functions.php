@@ -390,3 +390,16 @@ function wptravelengineeb_kses_allowed_html() {
 
 	return $allowed_html;
 }
+
+if ( ! function_exists( 'wptravelengineeb_esc_shortcode' ) ) {
+	/**
+	 * Encode shortcode brackets in text.
+	 *
+	 * @since 1.5.8
+	 * @param string $text Text.
+	 * @return string
+	 */
+	function wptravelengineeb_esc_shortcode( string $text ): string {
+		return str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), $text );
+	}
+}

@@ -3,9 +3,9 @@ Contributors: wptravelengine
 Plugin link: https://wptravelengine.com/
 Tags: Tour booking, Tour operator, Travel, Travel agency, Travel booking
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.7
+Stable tag: 1.5.8
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -181,6 +181,9 @@ The plugin is optimized for speed and performance, so it will not slow down your
 9. Trips Widget Slider Controls.
 
 == Changelog ==
+
+= 1.5.8 - 22nd December, 2026 =
+* Security: Patched an unauthenticated shortcode execution vulnerability.
 
 = 1.5.7 - 14th December, 2026 =
 * Security: Fixed a stored Cross-Site Scripting (XSS) vulnerability in the Custom Trips Tab widget.
